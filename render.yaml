@@ -22,6 +22,6 @@ services:
       - key: MONGODB_URI
         sync: false
       - key: BOOTSTRAP_ADMIN_USER
-        sync: false
-      - key: BOOTSTRAP_ADMIN_PASSWORD
-        sync: false
+        value: owner
+      - key: BOOTSTRAP_ADMIN_PASSWORD   # Render invents it; read it under the service's Environment tab
+        generateValue: true
