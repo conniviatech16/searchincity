@@ -1,0 +1,26 @@
+# Render Blueprint: web app, admin panel and API as one free web service.
+# The database is external (MongoDB Atlas free M0). Free instances sleep after 15 idle minutes and
+# lose uploaded files on every restart, so this is for a pilot, not for launch.
+services:
+  - type: web
+    name: searchincity
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FIREBASE_PROJECT_ID
+        value: searchincity-6366f
+      - key: MONGODB_URI
+        sync: false
+      - key: BOOTSTRAP_ADMIN_USER
+        sync: false
+      - key: BOOTSTRAP_ADMIN_PASSWORD
+        sync: false
