@@ -12,6 +12,7 @@ import { getMessaging } from 'firebase-admin/messaging';
 import mongoose from 'mongoose';
 import { User, Admin, Settings } from './models/index.js';
 import { identify, bearer, AuthError } from './security.js';
+import { seedDummyData } from './dummyData.js';
 
 if (!process.env.JWT_SECRET) {
   console.error("FATAL ERROR: JWT_SECRET environment variable is not set. Refusing to start for security reasons.");
@@ -119,6 +120,7 @@ async function connectDB() {
     isMongoConnected = true;
     console.log('Successfully connected to MongoDB server!');
     await bootstrapAdmin();
+    await seedDummyData().catch((e: any) => console.error('[database] dummy data failed:', e.message));
   } catch (err: any) {
     isMongoConnected = false;
     console.warn('MongoDB connection failed or timed out. Check IP whitelist.', err.message);
