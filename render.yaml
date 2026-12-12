@@ -6,6 +6,7 @@ services:
     name: searchincity
     runtime: node
     plan: free
+    region: singapore   # nearest free region to the Mumbai database
     buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
