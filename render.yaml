@@ -19,8 +19,12 @@ services:
         generateValue: true
       - key: FIREBASE_PROJECT_ID
         value: searchincity-6366f
-      - key: MONGODB_URI
-        sync: false
+      # TESTING: a throwaway database inside this server; data resets on every restart or sleep.
+      # For real use, delete these two and set MONGODB_URI to your Atlas connection string.
+      - key: EMBEDDED_DB
+        value: "true"
+      - key: MONGOMS_VERSION   # a MongoDB build that runs on Render's Debian
+        value: "7.0.14"
       - key: BOOTSTRAP_ADMIN_USER
         value: owner
       - key: BOOTSTRAP_ADMIN_PASSWORD   # Render invents it; read it under the service's Environment tab

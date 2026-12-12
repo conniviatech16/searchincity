@@ -100,11 +100,20 @@ async function bootstrapAdmin() {
   console.log(`First admin "${username}" created.`);
 }
 
+// TESTING ONLY (EMBEDDED_DB=true): a throwaway MongoDB inside this server, so a demo needs no
+// database account. Everything in it is lost when the server restarts.
+async function startTestDatabase(): Promise<string> {
+  const { MongoMemoryServer } = await import('mongodb-memory-server');
+  const server = await MongoMemoryServer.create({ instance: { args: ['--wiredTigerCacheSizeGB', '0.25'] } });
+  console.warn('[database] TEST DATABASE in use: all data is lost when the server restarts.');
+  return server.getUri('searchincity');
+}
+
 // Attempt MongoDB Connection
 async function connectDB() {
   try {
     mongoose.set('strictQuery', false);
-    await mongoose.connect(MONGODB_URI, {
+    await mongoose.connect(process.env.EMBEDDED_DB === 'true' ? await startTestDatabase() : MONGODB_URI, {
       serverSelectionTimeoutMS: 15000,
     });
     isMongoConnected = true;
